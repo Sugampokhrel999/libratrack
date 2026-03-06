@@ -75,7 +75,7 @@ std::vector<Book*> SearchEngine::searchByYearRange(int from, int to) const {
     std::vector<Book*> results;
     for (auto& book : catalog_) {
         int year = book.getPublicationYear();
-        if (year > from && year < to) {
+        if (year >= from && year <= to) {
             results.push_back(const_cast<Book*>(&book));
         }
     }
